@@ -39,3 +39,9 @@ sim_build/
 # Reproducible provisional analog/digital integration outputs.
 /layout/build/
 /layout/core/checks/
+
+# Keep the PVT sweep per-point logs as run provenance.
+!/verification/pvt/logs/
+!/verification/pvt/logs/*.log
+!/verification/pvt/sweep_run.log
+!/verification/pvt/sweep_fractional.log

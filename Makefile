@@ -112,6 +112,18 @@ pll-cace: ## Characterize the schematic VCO with CACE (IIC-OSIC-TOOLS)
 	cd macros/pll_analog/cace && python3 gen_template.py && cace ring_oscillator.yaml -s schematic
 .PHONY: pll-cace
 
+pll-pvt: ## Run the 36-point temperature/voltage sweep at the four division factors (IIC-OSIC-TOOLS)
+	verification/pvt/run_pvt_sweep.py --jobs $${JOBS:-8}
+.PHONY: pll-pvt
+
+pll-op: ## Extract the locked operating point at the four division factors (IIC-OSIC-TOOLS)
+	verification/pvt/run_op_points.py
+.PHONY: pll-op
+
+pll-pvt-report: ## Rebuild verification/pvt/README.md and pvt_summary.csv from the results
+	verification/pvt/make_report.py
+.PHONY: pll-pvt-report
+
 pll-core: ## Generate a NEW CIC core candidate: make pll-core CANDIDATE=layout/build/NAME
 	@test -n "$(CANDIDATE)" || { echo 'Set CANDIDATE=layout/build/NEW-NAME'; exit 2; }
 	/opt/ciccreator/.venv/bin/python scripts/pll/fit_slot13.py --output "$(CANDIDATE)"

@@ -313,6 +313,9 @@ for prefix, width, value in (
 
 save_vectors = (f"v(TEST_CLK) v({vctrl_node}) i(VDD_SRC) v(x_pll.UP) v(x_pll.DOWN)"
                 " v(x_pll.VCO_CLK) v(x_pll.FB_CLK) v(REF_CLK)")
+pattern_periods = int(os.environ.get("COSIM_PATTERN_PERIODS", "0"))
+if pattern_periods < 0:
+    raise SystemExit("COSIM_PATTERN_PERIODS must be non-negative")
 if receiver:
     save_vectors += " v(x_pll.x_receiver.DIV2)"
 if receiver_feedback:
@@ -331,6 +334,11 @@ for edge in range(1, 102):
     commands.append(
         f"meas tran cosim_edge_{edge} when v(TEST_CLK)={vdd / 2} rise={edge} TD={settled_start:.12g}"
     )
+if pattern_periods > 1:
+    for suffix, edge in (("a", 1), ("b", pattern_periods + 1)):
+        commands.append(
+            f"meas tran pattern_{suffix} when v(TEST_CLK)={vdd / 2} rise={edge} TD={settled_start:.12g}"
+        )
 commands.append(
     f"meas tran vctrl_avg avg v({vctrl_node}) from={settled_start:.12g} to={sim_time:.12g}"
 )
@@ -421,6 +429,13 @@ if os.environ.get("RECEIVER_SPICE"):
         raise SystemExit("physical receiver divide-by-two frequency error exceeds 1%")
     if value("receiver_q_max") < .9 * float(os.environ["VDD"]) or value("receiver_q_min") > .1 * float(os.environ["VDD"]):
         raise SystemExit("physical receiver fails settled Q swing screen")
+pattern_periods = int(os.environ.get("COSIM_PATTERN_PERIODS", "0"))
+pattern_frequency = None
+if pattern_periods > 1:
+    a, b = value("pattern_a"), value("pattern_b")
+    if a is None or b is None:
+        raise SystemExit("pattern-aligned measurement did not find enough output edges")
+    pattern_frequency = pattern_periods / (b - a)
 print(json.dumps({
     "corner": os.environ["CORNER"],
     "divide": divide,
@@ -430,6 +445,8 @@ print(json.dumps({
     "temp_c": float(os.environ["TEMP_C"]),
     "vdd_v": float(os.environ["VDD"]),
     "measured_output_hz": measured,
+    "pattern_periods": pattern_periods,
+    "pattern_frequency_hz": pattern_frequency,
     "rms_period_jitter_s": rms_jitter,
     "peak_to_peak_period_jitter_s": max(periods) - min(periods),
     "vctrl_v": value("vctrl_avg"),

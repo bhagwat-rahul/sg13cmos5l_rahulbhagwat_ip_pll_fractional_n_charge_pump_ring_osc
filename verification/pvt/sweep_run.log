@@ -1,0 +1,80 @@
+running 36 points with 8 parallel jobs
+[1/36] n20_Tm40_V1p08: ok f=500.000MHz vctrl=0.5913V P=0.193mW (4603s)
+    progress 0.01 points/min, eta 2685.3 min
+[2/36] n20_Tp27_V1p08: ok f=500.000MHz vctrl=0.5473V P=0.191mW (4607s)
+    progress 0.03 points/min, eta 1305.4 min
+[3/36] n20_Tm40_V1p20: ok f=499.950MHz vctrl=0.5751V P=0.230mW (4608s)
+    progress 0.04 points/min, eta 844.8 min
+[4/36] n20_Tp27_V1p20: ok f=500.025MHz vctrl=0.5313V P=0.230mW (4609s)
+    progress 0.05 points/min, eta 614.5 min
+[5/36] n20_Tm40_V1p32: ok f=500.000MHz vctrl=0.5626V P=0.274mW (4611s)
+    progress 0.07 points/min, eta 476.4 min
+[6/36] n20_Tp125_V1p08: ok f=500.000MHz vctrl=0.4743V P=0.193mW (4612s)
+    progress 0.08 points/min, eta 384.3 min
+[7/36] n20_Tp27_V1p32: ok f=500.075MHz vctrl=0.5201V P=0.282mW (4613s)
+    progress 0.09 points/min, eta 318.5 min
+[8/36] n20_Tp125_V1p20: ok f=500.000MHz vctrl=0.4600V P=0.242mW (4614s)
+    progress 0.10 points/min, eta 269.1 min
+[9/36] n19p125_Tm40_V1p08: ok f=478.149MHz vctrl=0.5854V P=0.184mW (329s)
+    progress 0.11 points/min, eta 246.8 min
+[10/36] n19p125_Tm40_V1p20: ok f=475.466MHz vctrl=0.5698V P=0.219mW (329s)
+    progress 0.12 points/min, eta 213.9 min
+[11/36] n19p125_Tp27_V1p08: ok f=477.806MHz vctrl=0.5411V P=0.182mW (330s)
+    progress 0.13 points/min, eta 187.1 min
+[12/36] n19p125_Tm40_V1p32: ok f=476.100MHz vctrl=0.5577V P=0.262mW (332s)
+    progress 0.15 points/min, eta 164.7 min
+[13/36] n19p125_Tp27_V1p20: ok f=478.286MHz vctrl=0.5258V P=0.220mW (332s)
+    progress 0.16 points/min, eta 145.8 min
+[14/36] n20_Tp125_V1p32: ok f=499.975MHz vctrl=0.4518V P=0.308mW (341s)
+    progress 0.17 points/min, eta 129.5 min
+[15/36] n19p125_Tp125_V1p08: ok f=479.386MHz vctrl=0.4674V P=0.185mW (334s)
+    progress 0.18 points/min, eta 115.4 min
+[16/36] n19p125_Tp27_V1p32: ok f=478.103MHz vctrl=0.5150V P=0.270mW (336s)
+    progress 0.19 points/min, eta 103.1 min
+[17/36] n19p5_Tm40_V1p08: ok f=487.734MHz vctrl=0.5879V P=0.188mW (331s)
+    progress 0.19 points/min, eta 98.2 min
+[18/36] n19p5_Tm40_V1p20: ok f=487.448MHz vctrl=0.5722V P=0.224mW (336s)
+    progress 0.20 points/min, eta 88.0 min
+[19/36] n19p125_Tp125_V1p20: ok f=478.629MHz vctrl=0.4538V P=0.233mW (342s)
+    progress 0.22 points/min, eta 78.7 min
+[20/36] n19p5_Tp27_V1p08: ok f=487.520MHz vctrl=0.5438V P=0.186mW (336s)
+    progress 0.23 points/min, eta 70.4 min
+[21/36] n19p5_Tm40_V1p32: ok f=485.909MHz vctrl=0.5598V P=0.267mW (339s)
+    progress 0.24 points/min, eta 62.9 min
+[22/36] n19p125_Tp125_V1p32: ok f=479.570MHz vctrl=0.4461V P=0.296mW (347s)
+    progress 0.25 points/min, eta 56.0 min
+[23/36] n19p5_Tp27_V1p20: ok f=487.258MHz vctrl=0.5281V P=0.225mW (338s)
+    progress 0.26 points/min, eta 49.8 min
+[24/36] n19p5_Tp27_V1p32: ok f=486.902MHz vctrl=0.5172V P=0.275mW (341s)
+    progress 0.27 points/min, eta 44.1 min
+[25/36] n19p5_Tp125_V1p08: ok f=487.662MHz vctrl=0.4703V P=0.189mW (338s)
+    progress 0.27 points/min, eta 41.1 min
+[26/36] n19p875_Tm40_V1p08: ok f=495.270MHz vctrl=0.5904V P=0.192mW (330s)
+    progress 0.28 points/min, eta 36.0 min
+[27/36] n19p875_Tm40_V1p20: ok f=495.638MHz vctrl=0.5743V P=0.228mW (333s)
+    progress 0.29 points/min, eta 31.2 min
+[28/36] n19p5_Tp125_V1p20: ok f=487.211MHz vctrl=0.4564V P=0.237mW (340s)
+    progress 0.30 points/min, eta 26.7 min
+[29/36] n19p875_Tp27_V1p08: ok f=494.609MHz vctrl=0.5463V P=0.190mW (333s)
+    progress 0.31 points/min, eta 22.6 min
+[30/36] n19p875_Tm40_V1p32: ok f=497.661MHz vctrl=0.5620V P=0.273mW (336s)
+    progress 0.32 points/min, eta 18.7 min
+[31/36] n19p5_Tp125_V1p32: ok f=488.091MHz vctrl=0.4485V P=0.301mW (344s)
+    progress 0.33 points/min, eta 15.1 min
+[32/36] n19p875_Tp27_V1p20: ok f=493.900MHz vctrl=0.5304V P=0.229mW (335s)
+    progress 0.34 points/min, eta 11.7 min
+[33/36] n19p875_Tp125_V1p08: failed /foss/designs/submitted-designs/chipalooza2/sg13cmos5l_rahulbhagwat_ip_pll_fractional_n_charge_pump_ring_osc/scripts/pll/run_pll_cosim.sh: line 397: syntax error near unexpected token `('
+    progress 0.34 points/min, eta 8.9 min
+[34/36] n19p875_Tp27_V1p32: failed /foss/designs/submitted-designs/chipalooza2/sg13cmos5l_rahulbhagwat_ip_pll_fractional_n_charge_pump_ring_osc/scripts/pll/run_pll_cosim.sh: line 397: syntax error near unexpected token `('
+    progress 0.35 points/min, eta 5.8 min
+[35/36] n19p875_Tp125_V1p20: failed /foss/designs/submitted-designs/chipalooza2/sg13cmos5l_rahulbhagwat_ip_pll_fractional_n_charge_pump_ring_osc/scripts/pll/run_pll_cosim.sh: line 397: syntax error near unexpected token `('
+    progress 0.36 points/min, eta 2.8 min
+[36/36] n19p875_Tp125_V1p32: failed /foss/designs/submitted-designs/chipalooza2/sg13cmos5l_rahulbhagwat_ip_pll_fractional_n_charge_pump_ring_osc/scripts/pll/run_pll_cosim.sh: line 397: syntax error near unexpected token `('
+    progress 0.37 points/min, eta 0.0 min
+
+finished in 98.0 min
+4 failures:
+  n19p875_Tp125_V1p08: failed /foss/designs/submitted-designs/chipalooza2/sg13cmos5l_rahulbhagwat_ip_pll_fractional_n_charge_pump_ring_osc/scripts/pll/run_pll_cosim.sh: line 397: syntax error near unexpected token `('
+  n19p875_Tp27_V1p32: failed /foss/designs/submitted-designs/chipalooza2/sg13cmos5l_rahulbhagwat_ip_pll_fractional_n_charge_pump_ring_osc/scripts/pll/run_pll_cosim.sh: line 397: syntax error near unexpected token `('
+  n19p875_Tp125_V1p20: failed /foss/designs/submitted-designs/chipalooza2/sg13cmos5l_rahulbhagwat_ip_pll_fractional_n_charge_pump_ring_osc/scripts/pll/run_pll_cosim.sh: line 397: syntax error near unexpected token `('
+  n19p875_Tp125_V1p32: failed /foss/designs/submitted-designs/chipalooza2/sg13cmos5l_rahulbhagwat_ip_pll_fractional_n_charge_pump_ring_osc/scripts/pll/run_pll_cosim.sh: line 397: syntax error near unexpected token `('

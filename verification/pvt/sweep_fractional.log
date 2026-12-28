@@ -1,0 +1,57 @@
+running 27 points with 8 parallel jobs
+[1/27] n19p125_Tm40_V1p20: ok f=475.466MHz pattern=478102588.9411MHz vctrl=0.5698V P=0.219mW (321s)
+    progress 0.19 points/min, eta 139.2 min
+[2/27] n19p125_Tm40_V1p08: ok f=478.149MHz pattern=478132470.8199MHz vctrl=0.5854V P=0.184mW (322s)
+    progress 0.37 points/min, eta 67.0 min
+[3/27] n19p125_Tp27_V1p08: ok f=477.806MHz pattern=478125000.0000MHz vctrl=0.5411V P=0.182mW (322s)
+    progress 0.56 points/min, eta 42.9 min
+[4/27] n19p125_Tp27_V1p20: ok f=478.286MHz pattern=478132470.8199MHz vctrl=0.5258V P=0.220mW (324s)
+    progress 0.74 points/min, eta 31.0 min
+[5/27] n19p125_Tm40_V1p32: ok f=476.100MHz pattern=478117529.4136MHz vctrl=0.5577V P=0.262mW (325s)
+    progress 0.92 points/min, eta 23.8 min
+[6/27] n19p125_Tp125_V1p08: ok f=479.386MHz pattern=478125000.0000MHz vctrl=0.4674V P=0.185mW (326s)
+    progress 1.11 points/min, eta 19.0 min
+[7/27] n19p125_Tp27_V1p32: ok f=478.103MHz pattern=478125000.0000MHz vctrl=0.5150V P=0.270mW (328s)
+    progress 1.28 points/min, eta 15.6 min
+[8/27] n19p125_Tp125_V1p20: ok f=478.629MHz pattern=478125000.0000MHz vctrl=0.4538V P=0.233mW (328s)
+    progress 1.46 points/min, eta 13.0 min
+[9/27] n19p5_Tm40_V1p08: ok f=487.734MHz pattern=487500000.0000MHz vctrl=0.5879V P=0.188mW (318s)
+    progress 0.84 points/min, eta 21.3 min
+[10/27] n19p5_Tm40_V1p20: ok f=487.448MHz pattern=487530470.6544MHz vctrl=0.5722V P=0.224mW (320s)
+    progress 0.93 points/min, eta 18.2 min
+[11/27] n19p5_Tp27_V1p08: ok f=487.520MHz pattern=487500000.0000MHz vctrl=0.5438V P=0.186mW (322s)
+    progress 1.02 points/min, eta 15.7 min
+[12/27] n19p5_Tm40_V1p32: ok f=485.909MHz pattern=487500000.0000MHz vctrl=0.5598V P=0.267mW (324s)
+    progress 1.11 points/min, eta 13.5 min
+[13/27] n19p5_Tp27_V1p20: ok f=487.258MHz pattern=487500000.0000MHz vctrl=0.5281V P=0.225mW (324s)
+    progress 1.20 points/min, eta 11.7 min
+[14/27] n19p5_Tp125_V1p08: ok f=487.662MHz pattern=487500000.0000MHz vctrl=0.4703V P=0.189mW (325s)
+    progress 1.29 points/min, eta 10.1 min
+[15/27] n19p125_Tp125_V1p32: ok f=479.570MHz pattern=478125000.0000MHz vctrl=0.4461V P=0.296mW (333s)
+    progress 1.38 points/min, eta 8.7 min
+[16/27] n19p5_Tp27_V1p32: ok f=486.902MHz pattern=487500000.0000MHz vctrl=0.5172V P=0.275mW (327s)
+    progress 1.47 points/min, eta 7.5 min
+[17/27] n19p875_Tm40_V1p08: ok f=495.270MHz pattern=496875000.0000MHz vctrl=0.5904V P=0.192mW (331s)
+    progress 1.04 points/min, eta 9.6 min
+[18/27] n19p5_Tp125_V1p20: ok f=487.211MHz pattern=487500000.0000MHz vctrl=0.4564V P=0.237mW (341s)
+    progress 1.10 points/min, eta 8.2 min
+[19/27] n19p875_Tm40_V1p20: ok f=495.638MHz pattern=496875000.0000MHz vctrl=0.5743V P=0.228mW (335s)
+    progress 1.16 points/min, eta 6.9 min
+[20/27] n19p875_Tp27_V1p08: ok f=494.609MHz pattern=496875000.0000MHz vctrl=0.5463V P=0.190mW (335s)
+    progress 1.21 points/min, eta 5.8 min
+[21/27] n19p5_Tp125_V1p32: ok f=488.091MHz pattern=487469533.1542MHz vctrl=0.4485V P=0.301mW (346s)
+    progress 1.27 points/min, eta 4.7 min
+[22/27] n19p875_Tm40_V1p32: ok f=497.661MHz pattern=496875000.0000MHz vctrl=0.5620V P=0.273mW (339s)
+    progress 1.34 points/min, eta 3.7 min
+[23/27] n19p875_Tp27_V1p20: ok f=493.900MHz pattern=496875000.0000MHz vctrl=0.5304V P=0.229mW (338s)
+    progress 1.39 points/min, eta 2.9 min
+[24/27] n19p875_Tp27_V1p32: ok f=498.132MHz pattern=496875000.0000MHz vctrl=0.5194V P=0.281mW (340s)
+    progress 1.45 points/min, eta 2.1 min
+[25/27] n19p875_Tp125_V1p08: ok f=498.157MHz pattern=496875000.0000MHz vctrl=0.4734V P=0.192mW (259s)
+    progress 1.21 points/min, eta 1.6 min
+[26/27] n19p875_Tp125_V1p20: ok f=494.389MHz pattern=496875000.0000MHz vctrl=0.4590V P=0.241mW (259s)
+    progress 1.26 points/min, eta 0.8 min
+[27/27] n19p875_Tp125_V1p32: ok f=497.141MHz pattern=496875000.0000MHz vctrl=0.4510V P=0.306mW (262s)
+    progress 1.30 points/min, eta 0.0 min
+
+finished in 20.7 min

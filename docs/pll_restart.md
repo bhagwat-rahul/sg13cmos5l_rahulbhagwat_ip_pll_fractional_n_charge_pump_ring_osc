@@ -65,6 +65,11 @@ make pll-ring
 make pll-charge-pump
 make pll-cace
 
+# Temperature/voltage grid at the four division factors plus op points.
+make pll-pvt        # 36 closed-loop points, ~4.5 min each, 8 in parallel
+make pll-op         # locked operating point per division factor
+make pll-pvt-report # rebuild verification/pvt/README.md
+
 # Open the configurable simulation hierarchy with its local library setup.
 (cd macros/pll_analog/schematic/xschem && xschem pll_cosim.sch)
 ```
