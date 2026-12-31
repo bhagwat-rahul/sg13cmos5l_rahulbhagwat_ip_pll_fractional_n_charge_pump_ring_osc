@@ -70,9 +70,28 @@ make pll-pvt        # 36 closed-loop points, ~4.5 min each, 8 in parallel
 make pll-op         # locked operating point per division factor
 make pll-pvt-report # rebuild verification/pvt/README.md
 
+# Small statistical pilot: two seeds per condition at 27 C, 1.20 V.
+verification/pvt/run_pvt_sweep.py --mc mismatch --corners tt ss --ratios 160 --samples 2
+verification/pvt/run_pvt_sweep.py --mc process --ratios 160 --samples 2
+
 # Open the configurable simulation hierarchy with its local library setup.
 (cd macros/pll_analog/schematic/xschem && xschem pll_cosim.sch)
 ```
+
+`--mc mismatch` draws local MOS and resistor mismatch at the selected MOS
+corners (`tt` by default; also `ss ff sf fs`) with `res_typ_mismatch`.
+`--mc process` draws global variation only (`mos_tt_stat`, `res_stat`).
+The SG13CMOS5L `cap_cmomf` model has no characterized statistical spread.
+Both modes use schematic analog and functional RTL. Omit `--ratios` for all
+four ratios. `--temps`, `--vdds` and `--jobs` work as in the nominal sweep.
+
+Seeds start at `--first-seed 1` and repeat across conditions for paired
+comparisons. Increase `--samples` to extend a run; completed JSONs under
+`verification/pvt/mc/results/` are reused unless `--force` is set. Use
+`--force` after changing the design, models or simulator. Check `mc/logs/`
+for failures, including the ±1% frequency screen. Failed points return a
+nonzero sweep status and have no result JSON; include them when counting
+attempts. `pll-pvt-report` covers only the original deterministic grid.
 
 `pll-test` checks the fractional divider and nine behavioral closed-loop
 operating points. The additional benches `tb_pfd.v` and

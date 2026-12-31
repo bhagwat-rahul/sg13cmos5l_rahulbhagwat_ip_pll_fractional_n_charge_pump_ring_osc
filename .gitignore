@@ -45,3 +45,4 @@ sim_build/
 !/verification/pvt/logs/*.log
 !/verification/pvt/sweep_run.log
 !/verification/pvt/sweep_fractional.log
+!/verification/pvt/mc/logs/*.log

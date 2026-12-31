@@ -6,9 +6,9 @@ collects its JSON summary. Intended to run inside IIC-OSIC-TOOLS after
 
     iic-pdk ihp-sg13cmos5l
 
-Each point is a 7-us schematic-analog + RTL co-simulation with the same
-settings used by final/reports/performance/, so the sweep is directly
-comparable with the published corner screen.
+Each point is a 7-us schematic-analog + RTL co-simulation. Without --mc,
+run the original 36-point TT grid. With --mc, draw --samples seeds at
+each selected condition and keep the outputs separate under mc/.
 """
 
 from __future__ import annotations
@@ -20,13 +20,12 @@ import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from itertools import product
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PROJECT_ROOT = HERE.parents[1]
 RUNNER = PROJECT_ROOT / "scripts" / "pll" / "run_pll_cosim.sh"
-RESULTS = HERE / "results"
-LOGS = HERE / "logs"
 
 # DIV_RATIO encodes 8 * N; TEST_DIV=1 selects the VCO/4 output.
 RATIOS = {
@@ -50,7 +49,6 @@ TEMPS_C = (-40, 27, 125)
 VDDS_V = (1.08, 1.20, 1.32)
 SIM_TIME_S = 7e-6
 FREF_HZ = 100e6
-CORNER = "tt"
 
 
 def tag_for(ratio_name: str, temp: int, vdd: float) -> str:
@@ -58,14 +56,21 @@ def tag_for(ratio_name: str, temp: int, vdd: float) -> str:
     return f"{ratio_name}_T{sign}{abs(temp)}_V{vdd:.2f}".replace(".", "p")
 
 
-def run_one(case: tuple[int, str, int, float]) -> dict:
-    ratio, ratio_name, temp, vdd = case
+def run_one(case: tuple[int, int, float, str, int], mode: str, force: bool) -> dict:
+    ratio, temp, vdd, corner, seed = case
+    ratio_name = RATIOS[ratio]
     tag = tag_for(ratio_name, temp, vdd)
-    RESULTS.mkdir(parents=True, exist_ok=True)
-    LOGS.mkdir(parents=True, exist_ok=True)
-    log_path = LOGS / f"{tag}.log"
-    json_path = RESULTS / f"{tag}.json"
+    root = HERE
+    if mode != "nominal":
+        root = HERE / "mc"
+        tag += f"_{mode}_{corner}_seed{seed}"
+    log_path = root / "logs" / f"{tag}.log"
+    json_path = root / "results" / f"{tag}.json"
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    json_path.parent.mkdir(parents=True, exist_ok=True)
 
+    if force:
+        json_path.unlink(missing_ok=True)
     if json_path.exists():
         return {"tag": tag, "status": "cached", "path": str(json_path)}
 
@@ -76,7 +81,9 @@ def run_one(case: tuple[int, str, int, float]) -> dict:
         FREF_HZ=f"{FREF_HZ:g}",
         SIM_TIME_S=f"{SIM_TIME_S:g}",
         VDD=f"{vdd:.2f}",
-        CORNER=CORNER,
+        CORNER=corner,
+        MC_MODE=mode,
+        MC_SEED=str(seed),
         TEMP_C=str(temp),
         COSIM_PATTERN_PERIODS=str(PATTERN_PERIODS.get(ratio_name, 0)),
     )
@@ -98,7 +105,8 @@ def run_one(case: tuple[int, str, int, float]) -> dict:
     stdout, stderr = proc.stdout, proc.stderr
     log_path.write_text(
         f"# exit={proc.returncode} elapsed_s={elapsed:.1f}\n"
-        f"# env: DIV_RATIO={ratio} TEMP_C={temp} VDD={vdd} CORNER={CORNER}"
+        f"# env: DIV_RATIO={ratio} TEMP_C={temp} VDD={vdd} CORNER={corner}"
+        f" MC_MODE={mode} MC_SEED={seed}"
         f" COSIM_PATTERN_PERIODS={env['COSIM_PATTERN_PERIODS']}\n"
         "\n=== stdout ===\n" + stdout + "\n=== stderr ===\n" + stderr
     )
@@ -116,9 +124,10 @@ def run_one(case: tuple[int, str, int, float]) -> dict:
     payload["tag"] = tag
     payload["div_ratio"] = ratio
     payload["ratio_name"] = ratio_name
-    payload["corner"] = CORNER
     payload["elapsed_s"] = elapsed
-    json_path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+    tmp = json_path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+    tmp.replace(json_path)
     return {"tag": tag, "status": "ok", "json": payload, "elapsed_s": elapsed}
 
 
@@ -127,32 +136,38 @@ def main() -> None:
     parser.add_argument("--jobs", type=int, default=8)
     parser.add_argument("--ratios", nargs="+", type=int, choices=tuple(RATIOS),
                         default=list(RATIOS))
-    parser.add_argument("--temps", nargs="+", type=int, default=list(TEMPS_C))
-    parser.add_argument("--vdds", nargs="+", type=float, default=list(VDDS_V))
+    parser.add_argument("--temps", nargs="+", type=int)
+    parser.add_argument("--vdds", nargs="+", type=float)
+    parser.add_argument("--mc", choices=("mismatch", "process"),
+                        help="seeded sweep (default 27 C, 1.20 V, tt)")
+    parser.add_argument("--corners", nargs="+", choices=("tt", "ss", "ff", "sf", "fs"), default=["tt"])
+    parser.add_argument("--samples", type=int, help="draws per MC condition")
+    parser.add_argument("--first-seed", type=int, default=1)
     parser.add_argument("--force", action="store_true", help="rerun cached points")
     args = parser.parse_args()
 
-    if args.force:
-        for ratio in args.ratios:
-            for temp in args.temps:
-                for vdd in args.vdds:
-                    path = RESULTS / f"{tag_for(RATIOS[ratio], temp, vdd)}.json"
-                    path.unlink(missing_ok=True)
-
-    cases = [
-        (ratio, RATIOS[ratio], temp, vdd)
-        for ratio in args.ratios
-        for temp in args.temps
-        for vdd in args.vdds
-    ]
+    if args.mc != "mismatch" and args.corners != ["tt"]:
+        parser.error("non-tt corners require --mc mismatch")
+    if args.mc:
+        if not args.samples or args.samples < 1 or not 1 <= args.first_seed <= 2147483648 - args.samples:
+            parser.error("supply --samples > 0 and keep seeds within 1..2147483647")
+        seeds = range(args.first_seed, args.first_seed + args.samples)
+    else:
+        if args.samples is not None or args.first_seed != 1:
+            parser.error("seed options require --mc")
+        seeds = [0]
+    temps = args.temps or ((27,) if args.mc else TEMPS_C)
+    vdds = args.vdds or ((1.20,) if args.mc else VDDS_V)
+    if any(v != round(v, 2) for v in vdds):
+        parser.error("VDD must be specified to at most two decimal places")
+    cases = list(dict.fromkeys(product(args.ratios, temps, vdds, args.corners, seeds)))
     print(f"running {len(cases)} points with {args.jobs} parallel jobs", flush=True)
     started = time.time()
     done = 0
     failures = []
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        futures = {pool.submit(run_one, case): case for case in cases}
+        futures = [pool.submit(run_one, case, args.mc or "nominal", args.force) for case in cases]
         for future in as_completed(futures):
-            case = futures[future]
             result = future.result()
             done += 1
             elapsed = time.time() - started
@@ -163,7 +178,7 @@ def main() -> None:
                     payload = result["json"]
                     detail = (
                         f"f={payload['measured_output_hz'] / 1e6:.3f}MHz "
-                        f"pattern={payload.get('pattern_frequency_hz') or 0:.4f}MHz "
+                        f"pattern={(payload.get('pattern_frequency_hz') or 0) / 1e6:.4f}MHz "
                         f"vctrl={payload['vctrl_v']:.4f}V "
                         f"P={payload['modeled_supply_power_w'] * 1e3:.3f}mW "
                         f"({result['elapsed_s']:.0f}s)"

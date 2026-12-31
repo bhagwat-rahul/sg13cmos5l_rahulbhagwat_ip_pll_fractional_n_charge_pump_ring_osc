@@ -120,6 +120,15 @@ export PDK_ROOT=${PDK_ROOT:-/foss/pdks}
 export PDK=${PLL_PDK:-ihp-sg13cmos5l}
 export PDKPATH=${PLL_PDKPATH:-$PDK_ROOT/$PDK}
 export SPICE_USERINIT_DIR=$PDKPATH/libs.tech/ngspice
+export MC_MODE=${MC_MODE:-nominal} MC_SEED=${MC_SEED:-0}
+case "$MC_MODE:$CORNER" in
+  nominal:*) [[ $MC_SEED == 0 ]] || { echo 'MC_SEED requires MC_MODE' >&2; exit 1; } ;;
+  mismatch:*|process:tt)
+    if [[ ! $MC_SEED =~ ^[1-9][0-9]{0,9}$ ]] || (( MC_SEED > 2147483647 )); then
+      echo 'MC_SEED must be 1..2147483647' >&2; exit 1
+    fi ;;
+  *) echo 'MC_MODE must be nominal, mismatch or process (tt only)' >&2; exit 1 ;;
+esac
 
 clock_source="$RTL_DIR/clock_output_divider.v"
 if [[ $RECEIVER_FEEDBACK == 1 ]]; then
@@ -197,7 +206,17 @@ text = re.sub(
 text = re.sub(r"VDD_SRC VDD 0 \S+", f"VDD_SRC VDD 0 {vdd}", text)
 text = re.sub(r"VENABLE ENABLE 0 \S+", f"VENABLE ENABLE 0 {vdd}", text)
 text = text.replace("PULSE(0 1.2 2n", f"PULSE(0 {vdd} 2n")
-text = text.replace("mos_tt", f"mos_{corner}")
+mode = os.environ["MC_MODE"]
+suffix = {"nominal": "", "mismatch": "_mismatch", "process": "_stat"}[mode]
+if suffix:
+    mos = ".lib cornerMOSlv.lib mos_tt"
+    res = ".lib cornerRES.lib res_typ"
+    if text.count(mos) != 1 or text.count(res) != 1 or os.environ.get("ANALOG_SPICE"):
+        raise SystemExit("MC requires the schematic MOS and resistor libraries")
+    # ngspice evaluates model gauss/agauss at deck load, before .control runs.
+    text = text.replace(mos, f".option seed={os.environ['MC_SEED']}\n{mos}")
+    text = text.replace(res, ".lib cornerRES.lib res_stat" if mode == "process" else res + "_mismatch")
+text = text.replace("mos_tt", f"mos_{corner}{suffix}")
 text = text.replace(".options temp=27", f".options temp={temp}")
 text = text.replace("v(x_pll.x_analog.x_vco.net1)=1.2", f"v(x_pll.x_analog.x_vco.net1)={vdd}")
 vctrl_node = "x_pll.x_analog.VCTRL"
@@ -437,6 +456,8 @@ if pattern_periods > 1:
         raise SystemExit("pattern-aligned measurement did not find enough output edges")
     pattern_frequency = pattern_periods / (b - a)
 print(json.dumps({
+    **({"mc_mode": os.environ["MC_MODE"], "seed": int(os.environ["MC_SEED"])}
+       if os.environ["MC_MODE"] != "nominal" else {}),
     "corner": os.environ["CORNER"],
     "divide": divide,
     "reference_hz": fref,
