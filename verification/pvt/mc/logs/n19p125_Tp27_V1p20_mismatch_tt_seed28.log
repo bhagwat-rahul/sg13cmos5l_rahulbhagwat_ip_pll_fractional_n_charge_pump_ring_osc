@@ -1,0 +1,35 @@
+# exit=0 elapsed_s=325.7
+# env: DIV_RATIO=153 TEMP_C=27 VDD=1.2 CORNER=tt MC_MODE=mismatch MC_SEED=28 COSIM_PATTERN_PERIODS=306
+
+=== stdout ===
+{
+  "analog_source": "schematic",
+  "corner": "tt",
+  "divide": 19.125,
+  "down_duty": 0.02933125,
+  "lock_time_s_1pct_sampled": 2e-06,
+  "mc_mode": "mismatch",
+  "measured_output_hz": 479133726.22298867,
+  "modeled_supply_power_w": 0.0002214384,
+  "pattern_frequency_hz": 478125000.0000001,
+  "pattern_periods": 306,
+  "peak_to_peak_period_jitter_s": 1.7999999999988647e-10,
+  "physical_pfd": false,
+  "physical_receiver_div2_hz": null,
+  "physical_receiver_feedback": false,
+  "physical_receiver_load": false,
+  "physical_receiver_q_max_v": null,
+  "physical_receiver_q_min_v": null,
+  "reference_hz": 100000000.0,
+  "rms_period_jitter_s": 5.5539085336372005e-11,
+  "seed": 28,
+  "target_output_hz": 478125000.0,
+  "temp_c": 27.0,
+  "test_div": 1,
+  "up_duty": 0.015983666666666667,
+  "vctrl_ripple_pp_v": 0.0139308,
+  "vctrl_v": 0.525921,
+  "vdd_v": 1.2
+}
+
+=== stderr ===
